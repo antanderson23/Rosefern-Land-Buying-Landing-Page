@@ -63,7 +63,7 @@ If you want faster previews on every branch, branch-based staging links, or form
 
 ## Notes
 
-**CTAs (mobile vs desktop)**: the three primary call-to-action buttons (nav, hero, final section) use `mailto:` with a prefilled subject and body. On mobile the viewer's default email app opens instantly. On desktop (where most people no longer have a desktop mail client configured), a small modal opens instead and gives the user three choices: open in Gmail, open in Outlook, or use their default mail app. There is also a one-click copy-email button in the modal as a fallback. All options populate the same prefilled message. Detection uses the `(hover: hover) and (pointer: fine)` media query, which is the cleanest way to distinguish mouse-and-keyboard devices from touch-primary ones.
+**CTAs (mobile vs desktop)**: the three primary call-to-action buttons (nav, hero, final section) use `mailto:` with a prefilled subject and body. On mobile the viewer's default email app opens instantly. On desktop, a small inline script rewrites the `mailto:` links to `https://www.rosefernhomes.co.nz/contact` on page load, so desktop users go straight to the full contact form on your main site instead of hitting a broken `mailto:` (which is common on desktops without a default mail client). Detection uses the `(hover: hover) and (pointer: fine)` media query, which is the cleanest way to distinguish mouse-and-keyboard devices from touch-primary ones. To change the desktop target URL, search for `CONTACT_URL` at the bottom of `index.html`.
 
 **Logos are clickable**: both the nav logo and the footer logo link to `https://www.rosefernhomes.co.nz/`, so visitors can navigate to the main Rosefern Homes site without hunting for a link.
 

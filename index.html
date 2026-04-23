@@ -295,82 +295,6 @@
     .nav-phone { display: none; }
     .process { grid-template-columns: 1fr; }
   }
-
-  /* ---------- MAILTO DESKTOP MODAL ---------- */
-  .mt-modal {
-    display: none;
-    position: fixed; inset: 0; z-index: 100;
-    align-items: center; justify-content: center;
-    background: rgba(20,31,15,0.82);
-    padding: 24px;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-  }
-  .mt-modal.open { display: flex; }
-  .mt-card {
-    position: relative;
-    background: var(--cream); color: var(--ink);
-    border-radius: 20px;
-    padding: 40px 34px 28px;
-    max-width: 440px; width: 100%;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
-    animation: mtIn 0.18s ease-out;
-  }
-  @keyframes mtIn { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
-  .mt-close {
-    position: absolute; top: 12px; right: 12px;
-    width: 32px; height: 32px; border-radius: 50%;
-    border: none; background: transparent; cursor: pointer;
-    font-size: 22px; line-height: 1; color: var(--muted);
-    display: grid; place-items: center;
-    font-family: inherit;
-  }
-  .mt-close:hover { background: rgba(31,49,24,0.08); color: var(--ink); }
-  .mt-eyebrow {
-    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
-    font-weight: 800; color: var(--muted); margin-bottom: 10px;
-  }
-  .mt-title {
-    font-family: var(--display); font-weight: 400;
-    font-size: 28px; line-height: 1.1;
-    letter-spacing: -0.02em; margin: 0 0 10px;
-  }
-  .mt-sub {
-    font-size: 14px; color: var(--muted); margin: 0 0 22px; line-height: 1.5;
-  }
-  .mt-btns { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
-  .mt-btn {
-    background: var(--cream); color: var(--forest);
-    border: 1.5px solid var(--rule);
-    padding: 14px 20px; border-radius: 999px;
-    font-weight: 600; font-size: 15px;
-    text-decoration: none; text-align: center;
-    font-family: inherit;
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .mt-btn:hover { border-color: var(--forest); }
-  .mt-btn.primary {
-    background: var(--forest); color: var(--cream);
-    border-color: var(--forest);
-  }
-  .mt-btn.primary:hover { background: var(--forest-deep); }
-  .mt-footer {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; padding-top: 18px;
-    border-top: 1px solid var(--rule);
-    font-size: 13px; color: var(--muted);
-    flex-wrap: wrap;
-  }
-  .mt-footer strong { color: var(--ink); font-weight: 600; }
-  .mt-copy {
-    background: transparent; border: 1px solid var(--rule);
-    padding: 7px 14px; border-radius: 999px;
-    font-family: inherit; font-size: 13px; font-weight: 600;
-    color: var(--forest); cursor: pointer;
-    transition: background 0.15s;
-  }
-  .mt-copy:hover { background: rgba(31,49,24,0.06); }
-  .mt-copy.copied { background: var(--forest); color: var(--cream); border-color: var(--forest); }
 </style>
 </head>
 <body>
@@ -533,119 +457,18 @@
   <div style="margin-top:8px; opacity:0.6;">© 2026 Rosefern Homes. Building quality, built to last.</div>
 </footer>
 
-<!-- Desktop mailto modal (hidden on touch devices) -->
-<div id="mt-modal" class="mt-modal" role="dialog" aria-modal="true" aria-labelledby="mt-title" aria-hidden="true">
-  <div class="mt-card">
-    <button id="mt-close" class="mt-close" aria-label="Close">&times;</button>
-    <div class="mt-eyebrow">Request your offer</div>
-    <h3 id="mt-title" class="mt-title">Send us a quick email.</h3>
-    <p class="mt-sub">Pick your compose window. We'll come back within 48 hours.</p>
-    <div class="mt-btns">
-      <a id="mt-gmail" class="mt-btn primary" target="_blank" rel="noopener">Open in Gmail</a>
-      <a id="mt-outlook" class="mt-btn" target="_blank" rel="noopener">Open in Outlook</a>
-      <a id="mt-default" class="mt-btn">Use my default mail app</a>
-    </div>
-    <div class="mt-footer">
-      <span>Or email us at <strong id="mt-email">ant@rosefernhomes.co.nz</strong></span>
-      <button id="mt-copy" class="mt-copy" type="button">Copy</button>
-    </div>
-  </div>
-</div>
-
 <script>
 (function () {
-  // Only intercept on real desktops. Touch-primary devices keep native mailto.
+  // On desktop, route the email CTAs to the Rosefern contact page instead of mailto,
+  // because many desktop users don't have a default mail client configured.
+  // Touch-primary devices keep the native mailto behaviour (their mail app opens instantly).
   var isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!isDesktop) return;
 
-  var modal = document.getElementById('mt-modal');
-  if (!modal) return;
-  var emailEl = document.getElementById('mt-email');
-  var gmailBtn = document.getElementById('mt-gmail');
-  var outlookBtn = document.getElementById('mt-outlook');
-  var mailtoBtn = document.getElementById('mt-default');
-  var copyBtn = document.getElementById('mt-copy');
-  var closeBtn = document.getElementById('mt-close');
-
-  function parseMailto(href) {
-    var m = href.match(/^mailto:([^?]*)\??(.*)$/i);
-    if (!m) return null;
-    var to = decodeURIComponent(m[1] || '');
-    var params = new URLSearchParams(m[2] || '');
-    return {
-      to: to,
-      subject: params.get('subject') || '',
-      body: params.get('body') || ''
-    };
-  }
-
-  function openModal(data) {
-    var enc = encodeURIComponent;
-    gmailBtn.href = 'https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=' + enc(data.to)
-      + '&su=' + enc(data.subject) + '&body=' + enc(data.body);
-    outlookBtn.href = 'https://outlook.office.com/mail/deeplink/compose?to=' + enc(data.to)
-      + '&subject=' + enc(data.subject) + '&body=' + enc(data.body);
-    mailtoBtn.href = 'mailto:' + data.to + '?subject=' + enc(data.subject) + '&body=' + enc(data.body);
-    emailEl.textContent = data.to;
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-  }
-  function closeModal() {
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-  }
-
-  // Intercept every mailto link on the page
+  var CONTACT_URL = 'https://www.rosefernhomes.co.nz/contact';
   var links = document.querySelectorAll('a[href^="mailto:"]');
   for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function (e) {
-      var data = parseMailto(this.getAttribute('href'));
-      if (!data) return; // fall through to default
-      e.preventDefault();
-      openModal(data);
-    });
-  }
-
-  closeBtn.addEventListener('click', closeModal);
-  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-  });
-
-  // Close the modal shortly after any compose option fires so the user returns to a clean page
-  [gmailBtn, outlookBtn, mailtoBtn].forEach(function (el) {
-    el.addEventListener('click', function () { setTimeout(closeModal, 150); });
-  });
-
-  copyBtn.addEventListener('click', function () {
-    var text = emailEl.textContent || '';
-    var done = function () {
-      var orig = copyBtn.textContent;
-      copyBtn.textContent = 'Copied';
-      copyBtn.classList.add('copied');
-      setTimeout(function () {
-        copyBtn.textContent = orig;
-        copyBtn.classList.remove('copied');
-      }, 1400);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () {
-        // Fallback for older browsers / non-secure context
-        fallbackCopy(text); done();
-      });
-    } else {
-      fallbackCopy(text); done();
-    }
-  });
-
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text; ta.setAttribute('readonly', '');
-    ta.style.position = 'absolute'; ta.style.left = '-9999px';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch (_) {}
-    document.body.removeChild(ta);
+    links[i].href = CONTACT_URL;
   }
 })();
 </script>
