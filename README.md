@@ -63,8 +63,10 @@ If you want faster previews on every branch, branch-based staging links, or form
 
 ## Notes
 
-The three primary call-to-action buttons (nav, hero, final section) all open the viewer's default email app with a prefilled subject and body asking for address, section size, frontage and notes. This is faster for a landowner to send than filling in a form, and the lead lands straight in your inbox. If Gmail in a browser is your default mail handler, it opens a compose window there; on mobile it opens the system mail app.
+**CTAs (mobile vs desktop)**: the three primary call-to-action buttons (nav, hero, final section) use `mailto:` with a prefilled subject and body. On mobile the viewer's default email app opens instantly. On desktop (where most people no longer have a desktop mail client configured), a small modal opens instead and gives the user three choices: open in Gmail, open in Outlook, or use their default mail app. There is also a one-click copy-email button in the modal as a fallback. All options populate the same prefilled message. Detection uses the `(hover: hover) and (pointer: fine)` media query, which is the cleanest way to distinguish mouse-and-keyboard devices from touch-primary ones.
 
-The phone numbers are standard `tel:` links. They open the dialer on mobile and on desktops with a softphone or macOS Facetime configured.
+**Logos are clickable**: both the nav logo and the footer logo link to `https://www.rosefernhomes.co.nz/`, so visitors can navigate to the main Rosefern Homes site without hunting for a link.
 
-No analytics are included. If you want to measure visits, drop a Plausible, Fathom or Google Analytics snippet into the `<head>` of `index.html`.
+**Phone numbers**: standard `tel:` links. They open the dialer on mobile and on desktops that have a softphone or macOS Facetime configured.
+
+**Analytics**: not included. If you want to measure visits, drop a Plausible, Fathom or Google Analytics snippet into the `<head>` of `index.html`.
