@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sell Your Land — Rosefern Homes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --forest: #1F3118;
+    --forest-deep: #141F0F;
+    --cream: #F5F1E8;
+    --cream-warm: #EFE8D6;
+    --sand: #E3D9BE;
+    --ink: #1F3118;
+    --muted: rgba(31,49,24,0.72);
+    --rule: rgba(31,49,24,0.15);
+    --display: 'Fraunces', Georgia, serif;
+    --body: 'Open Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--body);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  a { color: inherit; }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--cream);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px; max-width: 1400px; margin: 0 auto;
+  }
+  .nav-logo img { height: 28px; }
+  .nav-cta {
+    background: var(--forest); color: var(--cream);
+    padding: 12px 22px; border-radius: 999px;
+    font-weight: 700; font-size: 14px; letter-spacing: 0.02em;
+    text-decoration: none; white-space: nowrap;
+  }
+  .nav-phone { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    background: var(--forest);
+    color: var(--cream);
+    overflow: hidden;
+    min-height: 640px;
+    display: flex; align-items: center;
+  }
+  .hero img.bg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 1;
+  }
+  .hero::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg,
+      rgba(20,31,15,0.96) 0%,
+      rgba(20,31,15,0.9) 45%,
+      rgba(20,31,15,0.6) 70%,
+      rgba(20,31,15,0.2) 100%);
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    padding: 100px 32px;
+    max-width: 1200px; margin: 0 auto;
+    width: 100%;
+  }
+  .eyebrow {
+    font-family: var(--display);
+    font-style: italic; font-weight: 500;
+    color: var(--sand);
+    font-size: 22px;
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin: 0 0 26px;
+    max-width: 16ch;
+  }
+  h1 .emph { color: var(--sand); font-weight: 500; }
+  h1 .under { text-decoration: underline; text-decoration-thickness: 0.04em; text-underline-offset: 0.12em; }
+  .hero-sub {
+    font-size: 20px;
+    max-width: 56ch;
+    opacity: 0.92;
+    margin-bottom: 34px;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--cream); color: var(--forest);
+    padding: 18px 30px; border-radius: 999px;
+    font-weight: 700; font-size: 16px; letter-spacing: 0.02em;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--cream);
+    padding: 16px 24px;
+    font-weight: 600; font-size: 15px;
+    text-decoration: underline; text-underline-offset: 4px;
+  }
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust {
+    background: var(--forest-deep); color: var(--cream);
+    padding: 24px 32px;
+    text-align: center;
+    font-size: 15px; letter-spacing: 0.05em;
+    text-transform: uppercase; font-weight: 600;
+    border-bottom: 1px solid rgba(245,241,232,0.08);
+  }
+  .trust-row {
+    display: flex; justify-content: center; gap: 48px;
+    flex-wrap: wrap;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .trust-row span { opacity: 0.85; }
+  .trust-row span strong { color: var(--sand); font-weight: 700; font-family: var(--display); font-style: italic; letter-spacing: 0; text-transform: none; font-size: 17px; }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 90px 0; }
+  section.alt { background: var(--cream-warm); }
+  .section-eyebrow {
+    font-size: 12px; letter-spacing: 0.2em;
+    text-transform: uppercase; font-weight: 800;
+    color: var(--muted); margin-bottom: 16px;
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(36px, 4.5vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+    max-width: 22ch;
+  }
+  h2 .emph { font-style: italic; color: var(--forest); }
+  .lede {
+    font-size: 20px; line-height: 1.55;
+    max-width: 60ch; color: var(--ink); opacity: 0.85;
+  }
+
+  /* ---------- WHY WE PAY MORE — 2-COL ---------- */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+    margin-top: 50px;
+  }
+  .why-pullquote {
+    font-family: var(--display);
+    font-size: 34px; line-height: 1.15;
+    letter-spacing: -0.015em;
+    font-weight: 400;
+    border-left: 3px solid var(--forest);
+    padding: 8px 0 8px 28px;
+    margin-bottom: 32px;
+  }
+  .why-pullquote em { color: var(--forest); font-weight: 500; }
+  .why-body p { margin: 0 0 16px; font-size: 17px; line-height: 1.65; }
+
+  /* ---------- BULLETS (what we look for) ---------- */
+  .criteria {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 28px; margin-top: 50px;
+  }
+  .crit-card {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    padding: 30px 28px;
+  }
+  .crit-num {
+    font-family: var(--display); font-style: italic;
+    color: var(--sand); font-size: 42px; font-weight: 500;
+    line-height: 1; margin-bottom: 8px;
+    -webkit-text-stroke: 1px var(--forest);
+  }
+  .crit-title {
+    font-family: var(--display); font-size: 22px;
+    font-weight: 500; line-height: 1.15; letter-spacing: -0.01em;
+    margin: 14px 0 10px;
+  }
+  .crit-body { font-size: 15px; line-height: 1.55; color: var(--muted); }
+
+  /* ---------- STANDARDS (what we build) ---------- */
+  .standards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 50px;
+    border-top: 1px solid var(--rule);
+  }
+  .std-row {
+    display: contents;
+  }
+  .std-label, .std-desc {
+    padding: 26px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .std-label {
+    font-family: var(--display); font-size: 24px;
+    font-weight: 500; letter-spacing: -0.01em;
+    padding-right: 40px;
+  }
+  .std-desc { font-size: 16px; line-height: 1.6; color: var(--muted); }
+
+  /* ---------- PROCESS ---------- */
+  .process {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 50px;
+  }
+  .step {
+    border-top: 2px solid var(--forest);
+    padding-top: 20px;
+  }
+  .step-num {
+    font-family: var(--display); font-style: italic;
+    font-size: 28px; color: var(--forest); font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .step-title {
+    font-family: var(--display); font-size: 20px; font-weight: 500;
+    letter-spacing: -0.01em; margin-bottom: 10px; line-height: 1.2;
+  }
+  .step-body { font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta {
+    background: var(--forest); color: var(--cream);
+    padding: 110px 32px;
+    text-align: center;
+  }
+  .final-cta h2 {
+    color: var(--cream); margin: 0 auto 18px;
+    font-size: clamp(38px, 5vw, 60px);
+  }
+  .final-cta p {
+    max-width: 50ch; margin: 0 auto 32px;
+    font-size: 19px; opacity: 0.9;
+  }
+  .final-cta .btn-primary { font-size: 17px; padding: 20px 34px; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: var(--forest-deep); color: var(--cream);
+    padding: 40px 32px; text-align: center;
+    font-size: 14px; opacity: 0.8;
+  }
+  footer img { height: 22px; margin: 0 auto 16px; opacity: 0.9; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .why-grid { grid-template-columns: 1fr; gap: 32px; }
+    .criteria { grid-template-columns: 1fr; }
+    .standards { grid-template-columns: 1fr; gap: 0; }
+    .std-label { padding-bottom: 8px; border-bottom: 0; }
+    .std-desc { padding-top: 4px; }
+    .process { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .trust-row { gap: 20px; }
+    .trust-row span { flex-basis: 100%; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 64px 0; }
+    .wrap { padding: 0 22px; }
+    .hero-inner { padding: 72px 22px; }
+    .nav-inner { padding: 14px 22px; }
+    .nav-phone { display: none; }
+    .process { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><img src="assets/rosefern-logo.png" alt="Rosefern Homes" style="filter: brightness(0) saturate(100%) invert(13%) sepia(22%) saturate(1123%) hue-rotate(55deg) brightness(95%) contrast(92%);" /></div>
+    <div style="display:flex; gap:24px; align-items:center;">
+      <a class="nav-phone" href="tel:+64800223777">0800 223 777</a>
+      <a class="nav-cta" href="mailto:ant@rosefernhomes.co.nz?subject=Land%20offer%20request%20%E2%80%94%20Rosefern%20Homes&body=Hi%20Rosefern%20Homes%2C%0A%0AI%27m%20interested%20in%20a%20no-obligation%20offer%20on%20my%20land.%0A%0ASome%20details%20about%20the%20property%3A%0A%0A%E2%80%A2%20Address%3A%20%0A%E2%80%A2%20Section%20size%3A%20%0A%E2%80%A2%20Frontage%3A%20%0A%E2%80%A2%20Any%20notes%3A%20%0A%0AKind%20regards%2C%0A">Request an offer →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <img class="bg" src="assets/home.png" alt="" />
+  <div class="hero-inner">
+    <div class="eyebrow">Selling your land in Christchurch?</div>
+    <h1>
+      Sell your land <span class="emph">in good faith,</span><br/>
+      we'll build <span class="emph">something beautiful.</span>
+    </h1>
+    <p class="hero-sub">
+      Rosefern pays <strong>market rate or above</strong> for the right sections — because we build quality homes that command a premium, not cookie-cutter infill.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="mailto:ant@rosefernhomes.co.nz?subject=Land%20offer%20request%20%E2%80%94%20Rosefern%20Homes&body=Hi%20Rosefern%20Homes%2C%0A%0AI%27m%20interested%20in%20a%20no-obligation%20offer%20on%20my%20land.%0A%0ASome%20details%20about%20the%20property%3A%0A%0A%E2%80%A2%20Address%3A%20%0A%E2%80%A2%20Section%20size%3A%20%0A%E2%80%A2%20Frontage%3A%20%0A%E2%80%A2%20Any%20notes%3A%20%0A%0AKind%20regards%2C%0A">Request a no-obligation offer →</a>
+      <a class="btn-ghost" href="tel:+64800223777">or call 0800 223 777</a>
+    </div>
+  </div>
+</header>
+
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="trust-row">
+    <span>Offer within <strong>48 hours</strong></span>
+    <span>No agents · <strong>no commission</strong></span>
+    <span>Settle in <strong>90 days or more</strong></span>
+    <span><strong>100+ homes</strong> built across Christchurch</span>
+  </div>
+</div>
+
+<!-- WHY WE PAY MORE -->
+<section>
+  <div class="wrap">
+    <div class="section-eyebrow">Why we pay more</div>
+    <h2>Other developers need to buy land cheap.<br/><span class="emph">We don't.</span></h2>
+
+    <div class="why-grid">
+      <div>
+        <div class="why-pullquote">
+          We build <em>quality homes that command a premium</em> — so we can afford to pay market rate, or above, for the right piece of land.
+        </div>
+      </div>
+      <div class="why-body">
+        <p>Most developers work on thin margins and need to buy land as cheaply as possible to make their numbers work. That's not our model.</p>
+        <p>Rosefern builds architecturally-considered, permanent-materials homes that sell at a premium when they're finished. That gives us room to pay landowners fairly for what their property is genuinely worth — sometimes well above what an agent-led sale would deliver once commissions and marketing come out of it.</p>
+        <p><strong>If your land is suitable, you'll likely walk away with more in your pocket, not less.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE LOOK FOR -->
+<section class="alt">
+  <div class="wrap">
+    <div class="section-eyebrow">What we look for</div>
+    <h2>We're selective — so you can be confident in our offer.</h2>
+    <p class="lede">We only pursue land that lets us build homes we'd be proud to stand behind. Here's what makes a section a strong fit for Rosefern.</p>
+
+    <div class="criteria">
+      <div class="crit-card">
+        <div class="crit-num">01</div>
+        <div class="crit-title">800m² or above</div>
+        <div class="crit-body">Enough size to design proper homes with decent indoor-outdoor flow — not tight, awkward infill.</div>
+      </div>
+      <div class="crit-card">
+        <div class="crit-num">02</div>
+        <div class="crit-title">High-quality areas</div>
+        <div class="crit-body">Established streets and neighbourhoods where quality builds add real, lasting value to the community.</div>
+      </div>
+      <div class="crit-card">
+        <div class="crit-num">03</div>
+        <div class="crit-title">Good road frontage</div>
+        <div class="crit-body">Street presence matters. We design homes that lift the streetscape — and that starts with the section.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE BUILD -->
+<section>
+  <div class="wrap">
+    <div class="section-eyebrow">What we build</div>
+    <h2>Not cookie-cutter. Every Rosefern home is <span class="emph">its own project.</span></h2>
+    <p class="lede">We design homes that suit the street, the site and the people who'll live there — with a clear focus on downsizer-friendly living and materials that will still look good in thirty years.</p>
+
+    <div class="standards">
+      <div class="std-label">Downsizer-compatible</div>
+      <div class="std-desc">Every plan has either a lift or a master bedroom on the ground floor — so the home works for the next chapter of life, not just the next five years.</div>
+
+      <div class="std-label">Permanent materials</div>
+      <div class="std-desc">Brick, schist, cedar, metal roofs. We don't build in materials that need replacing in fifteen years or that date the street.</div>
+
+      <div class="std-label">High-quality construction</div>
+      <div class="std-desc">Tighter specifications, experienced trades and real project oversight. Quality you can see — and quality you can't — built to last.</div>
+
+      <div class="std-label">Complements the streetscape</div>
+      <div class="std-desc">Every site gets a bespoke design. We look at neighbouring homes, scale and character, and design something that improves the area, not something that stands out for the wrong reasons.</div>
+
+      <div class="std-label">Every development is different</div>
+      <div class="std-desc">No template plans dropped onto any section. Each Rosefern development responds to its own brief, its own site and its own street.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="alt">
+  <div class="wrap">
+    <div class="section-eyebrow">How it works</div>
+    <h2>A simple, transparent process.</h2>
+
+    <div class="process">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Get in touch</div>
+        <div class="step-body">Fill out the short form or give us a call. A few quick details about your property is all we need.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">We assess your land</div>
+        <div class="step-body">Our team reviews location, size, frontage and zoning. If it's a fit, we put together a genuine offer.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Offer within 48 hours</div>
+        <div class="step-body">Clear, direct, no gimmicks. You'll know where you stand — and what your land is worth to us — fast.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Settle on your timeline</div>
+        <div class="step-body">90 days, six months, a year — we work to a timeframe that suits you. Agreements drafted at no cost to you.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div id="contact" class="final-cta">
+  <h2>Interested in an <em style="font-style:italic;color:var(--sand);">honest offer</em> on your land?</h2>
+  <p>Tell us a little about your property — we'll come back within 48 hours with a number, or let you know up-front if it's not a fit.</p>
+  <a class="btn-primary" href="mailto:ant@rosefernhomes.co.nz?subject=Land%20offer%20request%20%E2%80%94%20Rosefern%20Homes&body=Hi%20Rosefern%20Homes%2C%0A%0AI%27m%20interested%20in%20a%20no-obligation%20offer%20on%20my%20land.%0A%0ASome%20details%20about%20the%20property%3A%0A%0A%E2%80%A2%20Address%3A%20%0A%E2%80%A2%20Section%20size%3A%20%0A%E2%80%A2%20Frontage%3A%20%0A%E2%80%A2%20Any%20notes%3A%20%0A%0AKind%20regards%2C%0A">Request my offer →</a>
+  <div style="margin-top:20px; font-size:14px; opacity:0.7;">or call <a href="tel:+64800223777" style="color:var(--sand); text-decoration:underline;">0800 223 777</a></div>
+</div>
+
+<footer>
+  <img src="assets/rosefern-logo.png" alt="Rosefern Homes" />
+  <div>240a Barrington Street, Christchurch · 0800 223 777</div>
+  <div style="margin-top:8px; opacity:0.6;">© 2026 Rosefern Homes. Building quality, built to last.</div>
+</footer>
+
+</body>
+</html>
